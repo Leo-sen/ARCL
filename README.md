@@ -18,7 +18,7 @@ Cross-modal retrieval (CMR) aims to establish semantic associations between data
 
 ![ARCL framework showing the CPM, FNRC, CSA, and CDLP modules](media/framework.png)
 
-**Figure 2.** The framework of the proposed ARCL. The CPM is constructed by aggregating cross-modal predictions across recent epochs, providing robust semantic estimates for downstream modules. FNRC ($\mathcal{L}_{\text{fnrc}}$) leverages CPM to construct a multi-positive contrastive loss, while CSA ($\mathcal{L}_{\text{csa}}$) enforces Gram matrix consistency across modalities as a label-free regularizer. CDLP first computes consensus margins to separate clean and noisy samples, and then reconstructs candidate label sets to purify the label space. The refined labels feed back to the next training epoch, enabling iterative improvement.
+**Figure 2.** The framework of the proposed ARCL. The CPM is constructed by aggregating cross-modal predictions across recent epochs, providing robust semantic estimates for downstream modules. FNRC (ℒ<sub>fnrc</sub>) leverages CPM to construct a multi-positive contrastive loss, while CSA (ℒ<sub>csa</sub>) enforces Gram matrix consistency across modalities as a label-free regularizer. CDLP first computes consensus margins to separate clean and noisy samples, and then reconstructs candidate label sets to purify the label space. The refined labels feed back to the next training epoch, enabling iterative improvement.
 
 ## Reproduce the experiments
 
