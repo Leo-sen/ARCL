@@ -6,35 +6,45 @@ Implementation of **Ambiguity-Robust Cross-Modal Learning (ARCL)**, presented at
 
 ## Overview
 
-Cross-modal retrieval ranks items from one modality for a query from another, such as retrieving text for an image. In **cross-modal retrieval with noisy partial labels (NPLCMR)**, each training pair has a set of candidate categories that may include irrelevant labels and omit the true class. ARCL learns image and text representations while refining these candidate sets. The benchmark experiments simulate candidate-label corruption on public image–text datasets.
+Cross-modal retrieval (CMR) aims to establish semantic associations between data of different modalities. In **cross-modal retrieval with noisy partial labels (NPLCMR)**, each training sample is associated with a candidate label set, and it is allowed that the true label of some samples is absent from the candidate set. To address these challenges, we propose an Ambiguity-Robust Cross-Modal Learning (ARCL) framework that can be trained with noisy partial labels and learn cross-modal representations.
 
-![Example of a candidate set that contains the true class and one that omits it](media/noisy-partial-labels.png)
+<p align="center">
+  <img src="media/noisy-partial-labels.png" width="440" alt="Clean and noisy samples with candidate label sets">
+</p>
 
-### How ARCL trains
+**Figure 1.** Examples of clean and noisy samples with candidate label sets. The clean sample contains its ground truth tiger among candidate label sets, while the noisy sample excludes ground truth rhino.
+
+### Framework
 
 ![ARCL framework showing the CPM, FNRC, CSA, and CDLP modules](media/framework.png)
 
-1. **Consensus Probability Matrix (CPM)** averages class predictions from images and texts over recent training epochs.
-2. **False-Negative-Robust Contrast (FNRC)** uses candidate-masked pseudo-labels to identify additional cross-modal positives. An image and text from the original pair always form a positive.
-3. **Cross-Modal Structural Alignment (CSA)** aligns within-modality similarity structures across image and text embeddings without using candidate labels.
-4. **Consensus-Driven Label Purification (CDLP)** adds likely missing labels and prunes redundant candidates during a dataset-specific window. The updated candidate sets guide subsequent epochs.
+**Figure 2.** The framework of the proposed ARCL. The CPM is constructed by aggregating cross-modal predictions across recent epochs, providing robust semantic estimates for downstream modules. FNRC ($\mathcal{L}_{\text{fnrc}}$) leverages CPM to construct a multi-positive contrastive loss, while CSA ($\mathcal{L}_{\text{csa}}$) enforces Gram matrix consistency across modalities as a label-free regularizer. CDLP first computes consensus margins to separate clean and noisy samples, and then reconstructs candidate label sets to purify the label space. The refined labels feed back to the next training epoch, enabling iterative improvement.
 
 ## Reproduce the experiments
 
 Run the commands below from the **ARCL repository root**, alongside `main.py`. Both the label generator and the training script resolve data paths relative to the working directory.
 
-### 1. Set up the environment
+### Repository layout
 
-Use Python with an NVIDIA GPU and a CUDA-enabled PyTorch installation. Install matching builds of PyTorch and TorchVision for your CUDA environment, then install the remaining dependencies.
-
-```sh
-python -m pip install numpy scipy h5py pillow opencv-python
-python -c "import torch; print(torch.cuda.is_available())"
+```text
+../
+├── ARCL/                  # Repository root
+│   ├── main.py            # Training and retrieval evaluation
+│   ├── nets/              # Image and text encoders
+│   ├── src/
+│   │   ├── partialdataset.py  # Feature and candidate-label loading
+│   │   ├── loss.py            # Classification, FNRC, and CSA losses
+│   │   └── cdlp.py            # Candidate label reconstruction
+│   ├── utils/
+│   │   └── generate_noisy_partial_label.py
+│   └── media/             # Paper and figures
+├── data/                  # Features and candidate-label JSON files for training
+│   ├── inria/
+│   ├── nus/
+│   └── xmedianet2views/
 ```
 
-The CUDA check should print `True`. The training code places tensors directly on CUDA.
-
-### 2. Prepare features and candidate labels
+### 1. Place the downloaded datasets
 
 Download the precomputed image and text features and, optionally, the supplied candidate-label JSON files. Create a `data` directory **next to** the ARCL repository. Put each feature file and its corresponding JSON files in the same dataset directory.
 
@@ -45,6 +55,8 @@ Download the precomputed image and text features and, optionally, the supplied c
 | XMediaNet | `xmedianet2views` | `../data/xmedianet2views/xmedianet_deep_doc2vec_data.h5py` | 0.02, 0.03, 0.04 |
 
 All three datasets use noise rates of 0.2, 0.3, and 0.4. For example, the INRIA-Websearch run at partial rate 0.02 and noise rate 0.2 expects `../data/inria/inria_pr_0.02_nr_0.2_asym.json`.
+
+### 2. Generate noisy partial labels (optional)
 
 To generate candidate labels yourself, also place the three feature files under `../original_data/`, using the same dataset subdirectories and filenames as in the table. Then run:
 
@@ -70,8 +82,3 @@ python main.py --datasets nus --partial_rates 0.2 0.3 0.4 --noise_rates 0.2 0.3 
 ```
 
 The script runs every combination of the specified datasets, partial rates, and noise rates. It sets the learning rate, loss weights, and CDLP activation window by dataset. The defaults are seed 123, up to 100 epochs with early stopping, a training batch size of 512, and an evaluation batch size of 256.
-
-### 4. Find the results
-
-- **Training logs** are written to `logs/<log_name>/`. Completed runs report test MAP for image-to-text (I2T) and text-to-image (T2I) retrieval, plus the average across the two directions.
-- **Best checkpoints** are written to `ckpt/<log_name>/`. Filenames identify the dataset, partial rate, and noise rate. Use distinct log names for runs you want to keep separately.
