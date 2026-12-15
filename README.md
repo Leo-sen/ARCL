@@ -1,8 +1,6 @@
-# Rethinking Cross-Modal Retrieval with Real-World Annotations
+# ARCL
 
-Implementation of **Ambiguity-Robust Cross-Modal Learning (ARCL)**, presented at AAAI 2027.
-
-[Paper](media/AAAI-27_ARCL.pdf)
+Rethinking Cross-Modal Retrieval with Real-World Annotations (AAAI 2027). [Paper PDF](media/AAAI-27_ARCL.pdf)
 
 Datasets and corresponding noisy partial labels: [Baidu Netdisk (code: `ARCL`)](https://pan.baidu.com/s/1AhYocu3HO0kb0hZXY5goyA?pwd=ARCL) or [Google Drive](https://drive.google.com/file/d/1yadn-GY-siVbtJhw1GZYw5FLFXDMMMd0/view?usp=drive_link)
 
