@@ -2,7 +2,7 @@
 
 Implementation of **Ambiguity-Robust Cross-Modal Learning (ARCL)**, presented at AAAI 2027.
 
-[Paper](media/ARCL_CRC.pdf) · [Supplementary material](media/ARCL_Appendix_CRC.pdf) · [Datasets and candidate labels (Baidu Netdisk, code `ARCL`)](https://pan.baidu.com/s/1AhYocu3HO0kb0hZXY5goyA?pwd=ARCL)
+[Paper](media/AAAI-27_ARCL.pdf) · [Datasets and candidate labels (Baidu Netdisk, code `ARCL`)](https://pan.baidu.com/s/1AhYocu3HO0kb0hZXY5goyA?pwd=ARCL)
 
 ## Overview
 

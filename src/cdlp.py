@@ -106,6 +106,15 @@ class CDLP:
 
         new = old.copy()
 
+        for i in np.where(noisy_mask)[0]:
+            noncand_idx = np.where(new[i] < 0.5)[0]
+            if noncand_idx.size == 0:
+                continue
+            probs = self._consensus_probs[i, noncand_idx]
+            best = int(np.argmax(probs))
+            a = int(noncand_idx[best])
+            new[i, a] = 1.0
+        
         for i in range(n):
             cand_idx = np.where(new[i] > 0.5)[0]
             if cand_idx.size <= self.min_keep:
@@ -120,15 +129,6 @@ class CDLP:
             gap = self.prune_margin_gap * max_cval_rem
             if max_cval_rem - cval_r > gap:
                 new[i, r] = 0.0
-
-        for i in np.where(noisy_mask)[0]:
-            noncand_idx = np.where(new[i] < 0.5)[0]
-            if noncand_idx.size == 0:
-                continue
-            probs = self._consensus_probs[i, noncand_idx]
-            best = int(np.argmax(probs))
-            a = int(noncand_idx[best])
-            new[i, a] = 1.0
 
         empty = new.sum(axis=1) <= 0
         if empty.any():
