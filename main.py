@@ -17,7 +17,6 @@ import torch.nn.functional as F
 import random
 
 import nets as models
-# from utils.config_all import get_config, get_dataset_params
 from utils.bar_show import progress_bar
 from utils.logger import TeeLogger
 
@@ -617,7 +616,7 @@ if __name__ == '__main__':
     for dataset in args.datasets:
         if dataset == 'inria':
             args.lr = 1e-4
-            args.w2 = 0.1
+            args.w2 = 0.5
             args.w3 = 1
             args.cdlp_start_epoch = 10
             args.cdlp_end_epoch = 20

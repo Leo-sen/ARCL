@@ -4,7 +4,7 @@ Implementation of **Ambiguity-Robust Cross-Modal Learning (ARCL)**, presented at
 
 [Paper](media/AAAI-27_ARCL.pdf)
 
-Datasets and corresponding noisy partial labels: [Baidu Netdisk (code `ARCL`)](https://pan.baidu.com/s/1AhYocu3HO0kb0hZXY5goyA?pwd=ARCL) or [Google Drive](https://drive.google.com/file/d/1yadn-GY-siVbtJhw1GZYw5FLFXDMMMd0/view?usp=drive_link)
+Datasets and corresponding noisy partial labels: [Baidu Netdisk (code: `ARCL`)](https://pan.baidu.com/s/1AhYocu3HO0kb0hZXY5goyA?pwd=ARCL) or [Google Drive](https://drive.google.com/file/d/1yadn-GY-siVbtJhw1GZYw5FLFXDMMMd0/view?usp=drive_link)
 
 ## Overview
 
@@ -14,7 +14,7 @@ Cross-modal retrieval (CMR) aims to establish semantic associations between data
   <img src="media/noisy-partial-labels.png" width="440" alt="Clean and noisy samples with candidate label sets">
 </p>
 
-**Figure 1.** Examples of clean and noisy samples with candidate label sets. The clean sample contains its ground truth tiger among candidate label sets, while the noisy sample excludes ground truth rhino.
+**Figure 1.** Examples of clean and noisy samples with candidate label sets. The candidate set of the clean sample includes its ground-truth label (tiger), whereas that of the noisy sample excludes its ground-truth label (rhino).
 
 ### Framework
 
